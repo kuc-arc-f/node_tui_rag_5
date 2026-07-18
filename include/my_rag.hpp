@@ -12,7 +12,6 @@
 #include <nlohmann/json.hpp>
 
 #include "GeminiEmbeddingClient.hpp"
-//#include "db_search.hpp"
 #include "my_config.hpp"
 #include "qdrant_client.hpp"
 #include "openrouter_client.hpp"

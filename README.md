@@ -12,16 +12,12 @@
 
 node.js C++ , Ink TUI RAG Qdrant OpenRouter
 
-* OpenRouter: openai/gpt-oss-20b:free
+* OpenRouter
 * embedding : Gemini-embedding-001
 * node 22
 * LLVM CLang
+* make
 * Linux
-
-***
-### vector data add
-
-https://github.com/kuc-arc-f/cpp_3ex/tree/main/rag_21
 
 ***
 ## Image
@@ -47,21 +43,33 @@ sudo apt install libcurl4-openssl-dev
 ```
 
 ***
-### env value
+* .env
 
 ```
-export GEMINI_API_KEY=your-key
-
-export OPENROUTER_API_KEY=your-key
-export OPENROUTER_MODEL=openai/gpt-oss-20b:free
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=deepseek/deepseek-v4-flash
+GEMINI_API_KEY=
 ```
 
 ***
 * C++ build
 ```
+clang++ -std=c++17 -o init init.cpp -lcurl -luuid
+clang++ -std=c++17 -o embed embed.cpp -lcurl -luuid
+
 make all
 ```
 
+***
+* init: init-DB
+```
+./init
+```
+
+* embed
+```
+./embed ./data
+```
 ***
 * node start
 ```
